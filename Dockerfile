@@ -5,10 +5,10 @@ LABEL "com.github.actions.description"="Add/update variable in a Terraform Cloud
 LABEL "com.github.actions.icon"="refresh-cw"
 LABEL "com.github.actions.color"="green"
 
-LABEL version="1.0.0"
+LABEL version="1.0.5"
 LABEL maintainer="FlowCore AI Ltd. <info@flowcore.ai>"
 
-RUN apk update && apk add --no-cache jq=1.7.1-r0 curl=8.14.1-r2
+RUN apk update && apk add --no-cache jq=1.7.1-r0 curl=8.14.1-r3
 
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh

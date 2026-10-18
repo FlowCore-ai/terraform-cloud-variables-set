@@ -1,12 +1,18 @@
-# Create a Terraform variable or update an existing one in a specific Terraform Cloud Workspace
+# Create or update a Terraform Cloud Workspace variable
 
-This action checks whether a variable or a set of variables exist in the specified Terraform Cloud Workspace. In case of existence, the value and/or attributes are updated in accordance to the user input. In case of non-existance, the action will create a new variable in accordance to the key, value and attribute parameters specified by the user.
+This action checks whether a variable or a set of variables exist in the
+specified Terraform Cloud Workspace. In case of existence, the value and/or
+attributes are updated in accordance to the user input. In case of
+non-existance, the action will create a new variable in accordance to the key,
+value and attribute parameters specified by the user.
 
 ## Usage
 
 ### `workflow.yml` Example
 
-Place in a `.yml` file such as this one in your `.github/workflows` folder. [Refer to the documentation on workflow YAML syntax here.](https://help.github.com/en/articles/workflow-syntax-for-github-actions)
+Place in a `.yml` file such as this one in your `.github/workflows` folder.
+[Refer to the documentation on workflow YAML syntax
+here.](https://help.github.com/en/articles/workflow-syntax-for-github-actions)
 
 ```yaml
 ---
@@ -92,7 +98,7 @@ jobs:
         
 
     - name: Set up Terraform environment variables
-      uses: FlowCore-ai/tf-cloud-var-set@v1.0.0
+      uses: FlowCore-ai/tf-cloud-var-set@v1.0.5
       with:
           TERRAFORM_WORKSPACE_ID: ${{ env.TERRAFORM_WORKSPACE_ID }}
           TERRAFORM_ACCESS_TOKEN: ${{ secrets.TERRAFORM_ACCESS_TOKEN }}
@@ -101,10 +107,18 @@ jobs:
 
 ## Action inputs
 
-The following settings must be passed as environment variables as shown in the example. Sensitive information, especially `AWS_ACCESS_KEY` and `AWS_SECRET_KEY`, should be [set as encrypted secrets](https://help.github.com/en/articles/virtual-environments-for-github-actions#creating-and-using-secrets-encrypted-variables) — otherwise, they'll be public to anyone browsing your repository's source code
+The following settings must be passed as environment variables as shown in the
+example. Sensitive information, especially `AWS_ACCESS_KEY` and
+`AWS_SECRET_KEY`, should be [set as encrypted secrets][encrypted-secrets] —
+otherwise, they'll be public to anyone browsing your repository's source code
 
-| name                    | description                                                  |
-| ----------------------- | ------------------------------------------------------------ |
-| `TERRAFORM_WORKSPACE_ID`| (Required) The ID of the Terraform Cloud Worspace.           |
-| `TERRAFORM_ACCESS_TOKEN`| (Required) Your Terraform Cloud API Token.                   |
-| `TERRAFORM_VARIABLES_FILE`   | (Required) The file where the variables, along with all the attributes have been stored. Only JSON files are accepted. |
+| name                       | description                                     |
+| -------------------------- | ----------------------------------------------- |
+| `TERRAFORM_WORKSPACE_ID`   | (Required) Terraform Cloud Workspace ID.        |
+| `TERRAFORM_ACCESS_TOKEN`   | (Required) Your Terraform Cloud API token.      |
+| `TERRAFORM_VARIABLES_FILE` | (Required) JSON file with variable definitions. |
+
+`TERRAFORM_VARIABLES_FILE` must be a JSON file that stores the variables along
+with all their attributes.
+
+[encrypted-secrets]: https://help.github.com/en/articles/virtual-environments-for-github-actions#creating-and-using-secrets-encrypted-variables
