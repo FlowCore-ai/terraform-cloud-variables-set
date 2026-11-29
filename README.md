@@ -98,7 +98,7 @@ jobs:
         
 
     - name: Set up Terraform environment variables
-      uses: FlowCore-ai/tf-cloud-var-set@v1.0.5
+      uses: FlowCore-ai/tf-cloud-var-set@v1.0.6
       with:
           TERRAFORM_WORKSPACE_ID: ${{ env.TERRAFORM_WORKSPACE_ID }}
           TERRAFORM_ACCESS_TOKEN: ${{ secrets.TERRAFORM_ACCESS_TOKEN }}
